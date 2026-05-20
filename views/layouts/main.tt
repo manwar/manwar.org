@@ -139,13 +139,16 @@
         overflow: hidden;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
+        padding: 40px 0; /* Changed to give responsive padding instead of forcing heights */
     }
 
     .hero-wrap img.hero-bg {
+        position: absolute; /* Changed to absolute to let container scale automatically */
+        inset: 0;
         width: 100%;
+        height: 100%;
         display: block;
         object-fit: cover;
-        max-height: 340px;
         opacity: 0.35;
         filter: saturate(0.6);
     }
@@ -158,14 +161,14 @@
     }
 
     .hero-content {
-        position: absolute;
-        top: 0; left: 0; right: 0; bottom: 0;
+        position: relative; /* Changed from absolute to flow naturally with grids */
+        z-index: 2;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 20px 40px;
+        padding: 0 20px;
         gap: 16px;
     }
 
@@ -757,46 +760,59 @@
     <div class="hero-wrap">
         <img src="/images/background.jpg" class="hero-bg" alt="">
         <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <div class="hero-top-row">
-                <img src="/images/manwar.jpg" class="hero-avatar" alt="Mohammad Sajid Anwar">
-                <a href="https://perlschool.com/books/design-patterns" target="_blank">
-                    <img src="/images/design-patterns-in-modern-perl.png" class="hero-book" alt="Design Patterns in Modern Perl">
-                </a>
-            </div>
-            <div class="hero-text">
-                <h1>Mohammad Sajid Anwar</h1>
-                <div style="margin: 8px 0 12px;">
-                    <span class="role-badge badge-blue">Author</span>
-                    <span class="role-badge badge-orange">Contributor</span>
-                    <span class="role-badge badge-cyan">Editor</span>
-                    <span class="role-badge badge-green">Speaker</span>
-                    <span class="role-badge badge-gold">Founder</span>
+
+        <div class="container hero-content">
+            <div class="row" style="width: 100%; display: flex; flex-wrap: wrap; align-items: center;">
+
+                <div class="col-md-6 col-sm-12" style="margin-bottom: 20px; text-align: center;">
+                    <div class="hero-top-row">
+                        <img src="/images/manwar.jpg" class="hero-avatar" alt="Mohammad Sajid Anwar">
+                        <a href="https://perlschool.com/books/design-patterns" target="_blank">
+                            <img src="/images/design-patterns-in-modern-perl.png" class="hero-book" alt="Design Patterns in Modern Perl">
+                        </a>
+                    </div>
+                    <div class="hero-text" style="margin-top: 15px;">
+                        <h1>Mohammad Sajid Anwar</h1>
+                        <div style="margin: 8px 0 12px;">
+                            <span class="role-badge badge-blue">Author</span>
+                            <span class="role-badge badge-orange">Contributor</span>
+                            <span class="role-badge badge-cyan">Editor</span>
+                            <span class="role-badge badge-green">Speaker</span>
+                            <span class="role-badge badge-gold">Founder</span>
+                        </div>
+
+                        <a href="dbix-class-async.html" class="dbix-badge">
+                            <span style="font-size:16px">🐪</span>
+                            <div>
+                                <div style="font-size:11px;font-weight:600;background:linear-gradient(90deg,#7ab4ff,#c084fc,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">DBIx::Class::Async</div>
+                                <div style="font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:1px">Architecture Diagram</div>
+                            </div>
+                            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="margin-left:4px;opacity:.5"><path d="M3 7h8M8 4l3 3-3 3" stroke="#7ab4ff" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </a>
+
+                        <a href="https://www.perl.org/advocacy/white_camel/" target="_blank" rel="noopener noreferrer" class="dbix-badge">
+                            <span style="font-size:16px">🏆</span>
+                            <div>
+                                <div style="font-size:11px;font-weight:600;background:linear-gradient(90deg,#f0f0f0,#d4af37,#f0f0f0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2022 White Camel Awardee</div>
+                                <div style="font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:1px">Perl Community Award</div>
+                            </div>
+                            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="margin-left:4px;opacity:.5"><path d="M3 7h8M8 4l3 3-3 3" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <a href="dbix-class-async.html" class="dbix-badge">
-                    <span style="font-size:16px">🐪</span>
-                    <div>
-                        <div style="font-size:11px;font-weight:600;background:linear-gradient(90deg,#7ab4ff,#c084fc,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">DBIx::Class::Async</div>
-                        <div style="font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:1px">Architecture Diagram</div>
+
+                <div class="col-md-6 col-sm-12" style="margin-bottom: 20px;">
+                    <div class="embed-responsive embed-responsive-16by9" style="margin: 0; box-shadow: 0 12px 40px rgba(0,0,0,0.6); border-color: var(--border);">
+                        <iframe class="embed-responsive-item"
+                                src="https://www.youtube.com/embed/t6WH81O0-58"
+                                title="Open Source Champion Presentation"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                        </iframe>
                     </div>
-                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="margin-left:4px;opacity:.5"><path d="M3 7h8M8 4l3 3-3 3" stroke="#7ab4ff" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </a>
-                <a href="https://www.perl.org/advocacy/white_camel/" target="_blank" rel="noopener noreferrer" class="dbix-badge">
-                    <span style="font-size:16px">🏆</span>
-                    <div>
-                        <div style="font-size:11px;font-weight:600;background:linear-gradient(90deg,#f0f0f0,#d4af37,#f0f0f0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2022 White Camel Awardee</div>
-                        <div style="font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:1px">Perl Community Award</div>
-                    </div>
-                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="margin-left:4px;opacity:.5"><path d="M3 7h8M8 4l3 3-3 3" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </a>
-                <a href="https://theweeklychallenge.org/" target="_blank" rel="noopener noreferrer" class="dbix-badge">
-                    <span style="font-size:16px">⚡</span>
-                    <div>
-                        <div style="font-size:11px;font-weight:600;background:linear-gradient(90deg,#22d3ee,#3b82f6,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">The Weekly Challenge</div>
-                        <div style="font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-top:1px">Perl &amp; Raku Community</div>
-                    </div>
-                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="margin-left:4px;opacity:.5"><path d="M3 7h8M8 4l3 3-3 3" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </a>
+                </div>
+
             </div>
         </div>
     </div>
