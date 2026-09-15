@@ -6,4 +6,7 @@ use lib "$FindBin::Bin/../lib";
 use manwar;
 use Plack::Builder;
 
-builder { mount '/' => manwar->to_app; };
+builder {
+    enable "RedirectSSL";
+    mount '/' => manwar->to_app;
+};
