@@ -256,6 +256,20 @@
         .hero-text h1 { font-size: 18px; }
     }
 
+    /* ── Books & Apps ───────────────────────────── */
+    .showcase-title { font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+    .showcase-grid { display: grid; gap: 16px; margin-bottom: 32px; }
+    .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .apps-grid  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .showcase-card { display: flex; gap: 18px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .showcase-card:hover, .showcase-card:focus { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,.15); }
+    .showcase-card .book-cover { width: 96px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.5); flex-shrink: 0; }
+    .showcase-card .app-icon { width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0; background: #fff; }
+    .showcase-card h3 { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text); margin: 0 0 4px; line-height: 1.25; }
+    .showcase-card p { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 8px; }
+    .showcase-card .role-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    @media (max-width: 991px) { .books-grid, .apps-grid { grid-template-columns: minmax(0, 1fr); } }
+
     /* ── Section layout ─────────────────────────── */
     .section-wrap {
         padding: 60px 0 40px;
@@ -631,15 +645,11 @@
         transform: translateY(-2px);
     }
 
-    .site-footer .footer-links {
-        margin-top: 14px;
-        font-size: 12px;
-    }
-    .site-footer .footer-links a {
-        color: var(--muted);
-        margin: 0 8px;
-    }
-    .site-footer .footer-links a:hover { color: var(--text); }
+    .footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .footer-cols h4 { font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--text); margin: 0 0 10px; }
+    .footer-cols a { display: block; color: var(--muted); font-size: 12px; padding: 3px 0; }
+    .footer-cols a:hover { color: var(--text); }
+    @media (max-width: 767px) { .footer-cols { grid-template-columns: minmax(0, 1fr); } }
 
     .site-footer small { color: var(--muted); font-size: 11px; }
 
@@ -687,6 +697,7 @@
 
             <div class="collapse navbar-collapse" id="navbar-collapse">
                 <ul class="nav navbar-nav">
+                    <li><a href="#books-apps">Books &amp; Apps</a></li>
                     <li><a href="#who-am-I">Who am I?</a></li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">Latest <b class="caret"></b></a>
@@ -698,12 +709,7 @@
                             <li><a href="#how-to">How to...?</a></li>
                         </ul>
                     </li>
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Demo <b class="caret"></b></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#map-tube">Map::Tube</a></li>
-                        </ul>
-                    </li>
+                    <li><a href="#map-tube">Map::Tube</a></li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">CPAN <b class="caret"></b></a>
                         <ul class="dropdown-menu">
@@ -765,12 +771,9 @@
         <div class="container hero-content">
             <div class="row" style="width: 100%; display: flex; flex-wrap: wrap; align-items: center;">
 
-                <div class="col-md-6 col-sm-12" style="margin-bottom: 20px; text-align: center;">
+                <div class="col-sm-12" style="text-align: center;">
                     <div class="hero-top-row">
                         <img src="/images/manwar.jpg" class="hero-avatar" alt="Mohammad Sajid Anwar">
-                        <a href="https://perlschool.com/books/design-patterns" target="_blank">
-                            <img src="/images/design-patterns-in-modern-perl.png" class="hero-book" alt="Design Patterns in Modern Perl">
-                        </a>
                     </div>
                     <div class="hero-text" style="margin-top: 15px;">
                         <h1>Mohammad Sajid Anwar</h1>
@@ -802,19 +805,64 @@
                     </div>
                 </div>
 
-                <div class="col-md-6 col-sm-12" style="margin-bottom: 20px;">
-                    <div class="embed-responsive embed-responsive-16by9" style="margin: 0; box-shadow: 0 12px 40px rgba(0,0,0,0.6); border-color: var(--border);">
-                        <iframe class="embed-responsive-item"
-                                src="https://www.youtube.com/embed/t6WH81O0-58"
-                                title="Open Source Champion Presentation"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowfullscreen>
-                        </iframe>
-                    </div>
-                </div>
 
             </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         BOOKS & APPS
+    ══════════════════════════════════════════ -->
+    <div class="container section-wrap" id="books-apps">
+        <span class="section-label">My work</span>
+        <h2 class="section-header">Books &amp; Apps</h2>
+
+        <h3 class="showcase-title">Books</h3>
+        <div class="showcase-grid books-grid">
+            <a class="showcase-card" href="https://design-patterns-in-modern-perl.com/" target="_blank" rel="noopener">
+                <img class="book-cover" src="/images/design-patterns-in-modern-perl.png" alt="Cover of Design Patterns in Modern Perl">
+                <div>
+                    <h3>Design Patterns in Modern Perl</h3>
+                    <p>Practical patterns for everyday Perl.</p>
+                    <span class="role-badge badge-green">Out now</span>
+                </div>
+            </a>
+            <a class="showcase-card" href="https://dbic.manwar.org" target="_blank" rel="noopener">
+                <img class="book-cover" src="https://dbic.manwar.org/images/cover.png" alt="Cover of Database Programming in Modern Perl">
+                <div>
+                    <h3>Database Programming in Modern Perl</h3>
+                    <p>A practical guide to DBIx::Class.</p>
+                    <span class="role-badge badge-gold">Coming soon</span>
+                </div>
+            </a>
+        </div>
+
+        <h3 class="showcase-title">Android apps</h3>
+        <div class="showcase-grid apps-grid">
+            <a class="showcase-card" href="https://theweeklychallenge.manwar.org" target="_blank" rel="noopener">
+                <img class="app-icon" src="https://theweeklychallenge.manwar.org/favicon.png" alt="">
+                <div>
+                    <h3>The Weekly Challenge</h3>
+                    <p>Perl and Raku challenges, leaderboards and community.</p>
+                    <span class="role-badge badge-blue">Google Play</span>
+                </div>
+            </a>
+            <a class="showcase-card" href="https://athan.manwar.org" target="_blank" rel="noopener">
+                <img class="app-icon" src="/images/athan.png" alt="">
+                <div>
+                    <h3>Athan</h3>
+                    <p>Daily prayer times for your location, with athan alerts.</p>
+                    <span class="role-badge badge-blue">Google Play</span>
+                </div>
+            </a>
+            <a class="showcase-card" href="https://tilawah.manwar.org" target="_blank" rel="noopener">
+                <img class="app-icon" src="/images/tilawah.png" alt="">
+                <div>
+                    <h3>Tilawah</h3>
+                    <p>Play a chosen surah at a set time, or on demand.</p>
+                    <span class="role-badge badge-orange">Closed testing</span>
+                </div>
+            </a>
         </div>
     </div>
 
@@ -840,6 +888,18 @@
             <% END %>
         </div>
         <% END %>
+
+        <div style="max-width: 720px; margin: 24px auto 0;">
+            <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" loading="lazy"
+                            src="https://www.youtube.com/embed/t6WH81O0-58"
+                            title="Open Source Champion Presentation"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                    </iframe>
+            </div>
+        </div>
     </div>
 
     <!-- ══════════════════════════════════════════
@@ -1068,22 +1128,14 @@
     ══════════════════════════════════════════ -->
     <hr id="map-tube"/>
     <div class="container section-wrap">
-        <span class="section-label">Demo</span>
+        <span class="section-label">CPAN</span>
         <h2 class="section-header">Map::Tube</h2>
 
-        <ul class="nav nav-tabs nav-tabs-dark" role="tablist">
-            <li class="active"><a id="map_tube_summary" href="#map_tube_summary_details" role="tab" data-toggle="tab">Summary</a></li>
-            <li><a id="map_tube_demo" href="#map_tube_demo_live" role="tab" data-toggle="tab">Try Me</a></li>
-        </ul>
-
-        <div id="map-tube-spinner" class="spinner-wrap"></div>
-
-        <div class="tab-content">
-            <div class="tab-pane active in" id="map_tube_summary_details">
                 <div class="map-tube-info">
                     <a target="_blank" href="https://metacpan.org/pod/Map::Tube"><strong>Map::Tube</strong></a>
                     is a Lightweight Routing Framework first released on <strong>26th Oct 2010</strong>.
                     As of v3.69, there have been <strong>181</strong> public releases with <strong>41</strong> maps.
+                    <a target="_blank" rel="noopener" href="https://map.manwar.org"><strong>Try the Map::Tube Explorer</strong></a>.
                 </div>
 
                 <div class="embed-responsive embed-responsive-16by9">
@@ -1105,39 +1157,6 @@
                     <% END %>
                     <% END %>
                 </div>
-            </div>
-
-            <div class="tab-pane" id="map_tube_demo_live">
-                <div class="card-dark" style="max-width:560px;">
-                    <div class="form-group">
-                        <label for="map_name" class="ctrl-label">Map (City)</label>
-                        <select id="map_name" class="form-control form-control-dark">
-                            <option value="">-- select map --</option>
-                            <% FOREACH map IN maps %>
-                            <option value="<% map.name %>"><% map.name %></option>
-                            <% END %>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="start" class="ctrl-label">Start Station</label>
-                        <select id="start" class="form-control form-control-dark"></select>
-                    </div>
-                    <div class="form-group">
-                        <label for="end" class="ctrl-label">End Station</label>
-                        <select id="end" class="form-control form-control-dark"></select>
-                    </div>
-                    <div class="form-group" style="display:flex;gap:12px;align-items:center;">
-                        <div style="flex:1;">
-                            <label class="ctrl-label">Captcha</label>
-                            <input type="text" class="form-control form-control-dark" id="txt_captcha_response" placeholder="Enter answer">
-                        </div>
-                        <label id="txt_captcha" style="margin-top:22px;font-size:20px;font-family:var(--font-mono);"></label>
-                    </div>
-                    <button id="map_tube_button" type="button" class="btn-primary-dark">Find Shortest Route</button>
-                </div>
-                <div id="shortest-route-result" class="response-panel" style="max-width:560px;margin-top:16px;"></div>
-            </div>
-        </div>
     </div>
 
     <!-- ══════════════════════════════════════════
@@ -1458,6 +1477,27 @@
          FOOTER
     ══════════════════════════════════════════ -->
     <div class="site-footer">
+        <div class="container">
+            <nav class="footer-cols" aria-label="Footer">
+                <div>
+                    <h4>Books</h4>
+                    <a href="https://design-patterns-in-modern-perl.com/" target="_blank" rel="noopener">Design Patterns in Modern Perl</a>
+                    <a href="https://dbic.manwar.org" target="_blank" rel="noopener">Database Programming in Modern Perl</a>
+                </div>
+                <div>
+                    <h4>Android apps</h4>
+                    <a href="https://theweeklychallenge.manwar.org" target="_blank" rel="noopener">The Weekly Challenge</a>
+                    <a href="https://athan.manwar.org" target="_blank" rel="noopener">Athan</a>
+                    <a href="https://tilawah.manwar.org" target="_blank" rel="noopener">Tilawah</a>
+                </div>
+                <div>
+                    <h4>Projects</h4>
+                    <a href="https://theweeklychallenge.org" target="_blank" rel="noopener">theweeklychallenge.org</a>
+                    <a href="https://map.manwar.org" target="_blank" rel="noopener">Map::Tube Explorer</a>
+                    <a href="https://metacpan.org/author/MANWAR" target="_blank" rel="noopener">CPAN modules</a>
+                </div>
+            </nav>
+        </div>
         <div class="social-icons">
             <a href="https://www.patreon.com/manwar"           title="Patreon"      target="_blank"><i class="fa-brands fa-patreon"></i></a>
             <a href="https://fosstodon.org/@manwar"            title="Mastodon"     target="_blank"><i class="fa-brands fa-mastodon"></i></a>
@@ -1466,12 +1506,8 @@
             <a href="http://twitter.com/@cpan_author"          title="Twitter"      target="_blank"><i class="fa-brands fa-twitter"></i></a>
             <a href="http://www.linkedin.com/in/mohammadanwar" title="LinkedIn"     target="_blank"><i class="fa-brands fa-linkedin"></i></a>
         </div>
-        <div class="footer-links">
-            <a href="https://theweeklychallenge.org" target="_blank">The Weekly Challenge</a>
-            <a href="https://perlschool.com/books/design-patterns" target="_blank">Design Patterns in Modern Perl</a>
-        </div>
         <div style="margin-top:14px;">
-            <small>&copy; 2015&ndash;2026 manwar.org</small>
+            <small>&copy; 2015&ndash;2027 manwar.org</small>
         </div>
     </div>
 
